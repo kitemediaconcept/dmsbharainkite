@@ -7465,6 +7465,47 @@ main:not(#_) .mlx-img::after, main:not(#_) .lmx-img::after, main:not(#_) .bcx-im
 main:not(#_) .lmx-g .lmx-img img, main:not(#_) .mlx-card .mlx-img img { -webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; }
 main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:hidden !important; }
 </style>
+<style id="cta-wave-css">
+main:not(#_) .ctaw { position:relative; overflow:hidden; isolation:isolate; color:#fff !important; border:0 !important;
+  background:linear-gradient(120deg,#063b28 0%,#0b6b3d 30%,#14a05a 55%,#0b6b3d 80%,#063b28 100%) !important; background-size:260% 260% !important; animation:ctawBg 14s ease-in-out infinite; box-shadow:0 24px 60px rgba(7,63,44,.22) !important; }
+main:not(#_) .ctaw::before, main:not(#_) .ctaw::after { content:""; position:absolute; left:0; bottom:0; width:200%; height:55%; z-index:-1; background-repeat:repeat-x; background-size:50% 100%; pointer-events:none; }
+main:not(#_) .ctaw::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 120c180-60 360-60 540 0s360 60 540 0 360-60 360 0v80H0z' fill='%23ffffff' fill-opacity='.09'/%3E%3C/svg%3E"); animation:ctawWave 16s linear infinite; }
+main:not(#_) .ctaw::after { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 90c240 70 480 70 720 0s480-70 720 0v110H0z' fill='%2319b35a' fill-opacity='.22'/%3E%3C/svg%3E"); height:42%; animation:ctawWave 11s linear infinite reverse; opacity:.9; }
+main:not(#_) .ctaw .ctaw-glow { position:absolute; z-index:-1; width:520px; height:520px; border-radius:50%; right:-140px; top:-220px; background:radial-gradient(circle,rgba(143,227,178,.35),transparent 65%); animation:ctawGlow 9s ease-in-out infinite alternate; pointer-events:none; }
+main:not(#_) .ctaw h2, main:not(#_) .ctaw .dms-sh { color:#fff !important; -webkit-text-fill-color:#fff !important; background:none !important; }
+main:not(#_) .ctaw p, main:not(#_) .ctaw .dms-sp { color:rgba(255,255,255,.82) !important; }
+main:not(#_) .ctaw .sv-kicker, main:not(#_) .ctaw .dms-pill { background:rgba(255,255,255,.14) !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+main:not(#_) .ctaw .dms-kg { color:#c9f5dc !important; -webkit-text-fill-color:#c9f5dc !important; background:none !important; }
+main:not(#_) .ctaw .cta3-wa { background:#fff !important; color:#0a6b37 !important; box-shadow:0 12px 28px rgba(0,0,0,.18) !important; }
+main:not(#_) .ctaw .cta3-alt { background:rgba(255,255,255,.12) !important; color:#fff !important; border-color:rgba(255,255,255,.4) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+main:not(#_) .ctaw .cta3-alt svg, main:not(#_) .ctaw .cta3-alt i { color:#fff !important; stroke:#fff; }
+.ctaw-w { display:inline-block; opacity:0; transform:translateY(.45em); filter:blur(6px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1), filter .7s; transition-delay:calc(var(--wi) * 55ms); }
+.ctaw-in .ctaw-w { opacity:1; transform:none; filter:none; }
+.ctaw-in .ctaw-fade { opacity:1; transform:none; }
+.ctaw-fade { opacity:0; transform:translateY(14px); transition:opacity .8s ease .45s, transform .8s ease .45s; }
+@keyframes ctawBg { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+@keyframes ctawWave { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@keyframes ctawGlow { from { transform:translate(0,0) scale(1); } to { transform:translate(-80px,60px) scale(1.15); } }
+@media (prefers-reduced-motion:reduce) { main:not(#_) .ctaw, main:not(#_) .ctaw::before, main:not(#_) .ctaw::after, main:not(#_) .ctaw .ctaw-glow { animation:none !important; } .ctaw-w, .ctaw-fade { opacity:1; transform:none; filter:none; transition:none; } }
+</style>
+<style id="crx-css">
+main:not(#_) .crx { position:relative; overflow:hidden; isolation:isolate; padding:clamp(70px,9vw,130px) 24px !important; border-radius:32px; background:#063b28 !important; color:#fff; text-align:center; border:0 !important; }
+.crx-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transform:scale(1.04); }
+.crx-tint { position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 70% 70% at 50% 60%,rgba(6,59,40,.55),rgba(6,59,40,.78) 70%), linear-gradient(180deg,rgba(11,107,61,.45),rgba(6,59,40,.7)); }
+.crx-in { max-width:920px; margin:0 auto; }
+.crx-k { display:block; font-size:14px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:rgba(255,255,255,.85); margin-bottom:16px; }
+.crx h2 { margin:0; font-size:clamp(34px,4.6vw,64px) !important; font-weight:500; letter-spacing:-1.5px; line-height:1.05; color:#fff !important; -webkit-text-fill-color:#fff !important; background:none !important; text-shadow:0 4px 24px rgba(0,0,0,.25); }
+.crx p { margin:18px auto 30px; max-width:620px; font-size:clamp(16px,1.3vw,19px); color:rgba(255,255,255,.88) !important; }
+.crx .cta3 { justify-content:center; }
+main:not(#_) .crx .cta3-wa { background:#fff !important; color:#0a6b37 !important; }
+main:not(#_) .crx .cta3-alt { background:rgba(255,255,255,.1) !important; color:#fff !important; border-color:rgba(255,255,255,.55) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+main:not(#_) .crx .cta3-alt svg { stroke:#fff; color:#fff; }
+.crx-chip { position:absolute; padding:10px 22px; border-radius:9999px; font-size:15px; color:#fff; background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.4); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); animation:crxFloat 6s ease-in-out infinite; }
+.crx-c1 { left:22%; top:12%; } .crx-c2 { right:7%; top:20%; animation-delay:-3s; }
+@keyframes crxFloat { 0%,100% { translate:0 0; } 50% { translate:0 -10px; } }
+@media (max-width:700px){ .crx-chip { display:none; } }
+@media (prefers-reduced-motion:reduce){ .crx-chip { animation:none; } }
+</style>
 </head>
 
 <body>
@@ -7663,10 +7704,16 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
     <section class="crc-sec" aria-label="Company registration services"><div class="bcx-wrap crc-bcx"><div class="bcx-grid"><article class="bcx-card"><div class="bcx-img" aria-hidden="true"><img src="assets/crc-formation-meeting.webp?v=3" alt="" loading="lazy" decoding="async" style="object-position:center top"></div><h3>Company formation &amp; consultation</h3><p>Set up your company with expert advice.</p></article><article class="bcx-card"><div class="bcx-img" aria-hidden="true"><img src="assets/crc-shares.webp" alt="" loading="lazy" decoding="async" style="object-position:center top"></div><h3>Transfer, issue or merge of shares</h3><p>Share transfers, issues and mergers.</p></article><article class="bcx-card"><div class="bcx-img" aria-hidden="true"><img src="assets/crc-activity.webp" alt="" loading="lazy" decoding="async" style="object-position:center top"></div><h3>Change of company activity</h3><p>Add or amend business activities.</p></article><article class="bcx-card"><div class="bcx-img" aria-hidden="true"><img src="assets/crc-address.webp?v=5" alt="" loading="lazy" decoding="async" style="object-position:center 25%"></div><h3>Change of company address</h3><p>Update your registered address.</p></article><article class="bcx-card"><div class="bcx-img" aria-hidden="true"><img src="assets/crc-board-change.webp" alt="" loading="lazy" decoding="async" style="object-position:center 30%"></div><h3>Change of authorised persons and Board of Directors</h3><p>Update signatories and board members.</p></article><article class="bcx-card"><div class="bcx-img" aria-hidden="true"><img src="assets/int-sec-stamp-v2.webp" alt="" loading="lazy" decoding="async" style="object-position:center 50%"></div><h3>Certified copy of Memorandum of Association (MOA) and Articles of Association (AOA)</h3><p>Certified MOA and AOA copies.</p></article></div></div></section>
 
     <!-- CTA -->
-    <section class="cr-cta" aria-labelledby="cr-cta-title">
-      <h2 class="dms-sh" id="cr-cta-title">Ready to register or update your company?</h2>
-      <p class="dms-sp">Tell us what you need and our team will guide you through the documents and next steps.</p>
-      <div class="cta3"><a class="cta3-wa" href="https://wa.me/97317290001?text=Hello%20DMS%2C%20I%20need%20help%20with%20Company%20Registration." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path d="M8.9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.4 1.8 2.4 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.2 1.2-.7 1.6-.5.4-1.2.6-2 .4-3-.8-5.3-3.1-6-6-.2-.8 0-1.5.4-2z" fill="currentColor" stroke="none"/></svg>WhatsApp us</a><a class="cta3-alt" href="mailto:info@dmsbahrain.com?subject=Company%20Registration%20enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Email us</a><a class="cta3-alt" href="tel:+97317290001"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call us</a></div>
+    <section class="cr-cta crx" aria-labelledby="cr-cta-title">
+      <img class="crx-bg" src="assets/crc-formation-meeting.webp?v=3" alt="" loading="lazy" decoding="async">
+      <span class="crx-tint" aria-hidden="true"></span>
+      <span class="crx-chip crx-c1">Company formation</span><span class="crx-chip crx-c2">Business support</span>
+      <div class="crx-in">
+        <span class="crx-k">Company registration services</span>
+        <h2 id="cr-cta-title">Your business in Bahrain.<br>Established with confidence.</h2>
+        <p>Tell us what you need and our team will guide you through the documents and next steps.</p>
+        <div class="cta3"><a class="cta3-wa" href="https://wa.me/97317290001?text=Hello%20DMS%2C%20I%20need%20help%20with%20Company%20Registration." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path d="M8.9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.4 1.8 2.4 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.2 1.2-.7 1.6-.5.4-1.2.6-2 .4-3-.8-5.3-3.1-6-6-.2-.8 0-1.5.4-2z" fill="currentColor" stroke="none"/></svg>WhatsApp us</a><a class="cta3-alt" href="mailto:info@dmsbahrain.com?subject=Company%20Registration%20enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Email us</a><a class="cta3-alt" href="tel:+97317290001"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call us</a></div>
+      </div>
     </section>
   </main>
 
@@ -8916,5 +8963,10 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 })();
 </script>
 
+<script id="ctaw-js">
+(()=>{const S=document.querySelectorAll('.ctaw, .crx');S.forEach(sec=>{const h=sec.querySelector('h2');if(h&&!h.dataset.split){h.dataset.split=1;let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t)}else{const s=document.createElement('span');s.className='ctaw-w';s.style.setProperty('--wi',i++);s.textContent=t;f.append(s)}});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(h);}
+sec.querySelectorAll(':scope > p, :scope > .cta3, :scope .crx-in > p, :scope .crx-in > .cta3, :scope .crx-chip').forEach(e=>e.classList.add('ctaw-fade'));});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ctaw-in');io.unobserve(e.target)}}),{threshold:.35});S.forEach(s=>io.observe(s));})();
+</script>
 </body>
 </html>

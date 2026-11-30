@@ -7453,6 +7453,29 @@ main:not(#_) .mlx-img::after, main:not(#_) .lmx-img::after, main:not(#_) .bcx-im
 main:not(#_) .lmx-g .lmx-img img, main:not(#_) .mlx-card .mlx-img img { -webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; }
 main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:hidden !important; }
 </style>
+<style id="cta-wave-css">
+main:not(#_) .ctaw { position:relative; overflow:hidden; isolation:isolate; color:#fff !important; border:0 !important;
+  background:linear-gradient(120deg,#063b28 0%,#0b6b3d 30%,#14a05a 55%,#0b6b3d 80%,#063b28 100%) !important; background-size:260% 260% !important; animation:ctawBg 14s ease-in-out infinite; box-shadow:0 24px 60px rgba(7,63,44,.22) !important; }
+main:not(#_) .ctaw::before, main:not(#_) .ctaw::after { content:""; position:absolute; left:0; bottom:0; width:200%; height:55%; z-index:-1; background-repeat:repeat-x; background-size:50% 100%; pointer-events:none; }
+main:not(#_) .ctaw::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 120c180-60 360-60 540 0s360 60 540 0 360-60 360 0v80H0z' fill='%23ffffff' fill-opacity='.09'/%3E%3C/svg%3E"); animation:ctawWave 16s linear infinite; }
+main:not(#_) .ctaw::after { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 90c240 70 480 70 720 0s480-70 720 0v110H0z' fill='%2319b35a' fill-opacity='.22'/%3E%3C/svg%3E"); height:42%; animation:ctawWave 11s linear infinite reverse; opacity:.9; }
+main:not(#_) .ctaw .ctaw-glow { position:absolute; z-index:-1; width:520px; height:520px; border-radius:50%; right:-140px; top:-220px; background:radial-gradient(circle,rgba(143,227,178,.35),transparent 65%); animation:ctawGlow 9s ease-in-out infinite alternate; pointer-events:none; }
+main:not(#_) .ctaw h2, main:not(#_) .ctaw .dms-sh { color:#fff !important; -webkit-text-fill-color:#fff !important; background:none !important; }
+main:not(#_) .ctaw p, main:not(#_) .ctaw .dms-sp { color:rgba(255,255,255,.82) !important; }
+main:not(#_) .ctaw .sv-kicker, main:not(#_) .ctaw .dms-pill { background:rgba(255,255,255,.14) !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+main:not(#_) .ctaw .dms-kg { color:#c9f5dc !important; -webkit-text-fill-color:#c9f5dc !important; background:none !important; }
+main:not(#_) .ctaw .cta3-wa { background:#fff !important; color:#0a6b37 !important; box-shadow:0 12px 28px rgba(0,0,0,.18) !important; }
+main:not(#_) .ctaw .cta3-alt { background:rgba(255,255,255,.12) !important; color:#fff !important; border-color:rgba(255,255,255,.4) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+main:not(#_) .ctaw .cta3-alt svg, main:not(#_) .ctaw .cta3-alt i { color:#fff !important; stroke:#fff; }
+.ctaw-w { display:inline-block; opacity:0; transform:translateY(.45em); filter:blur(6px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1), filter .7s; transition-delay:calc(var(--wi) * 55ms); }
+.ctaw-in .ctaw-w { opacity:1; transform:none; filter:none; }
+.ctaw-in .ctaw-fade { opacity:1; transform:none; }
+.ctaw-fade { opacity:0; transform:translateY(14px); transition:opacity .8s ease .45s, transform .8s ease .45s; }
+@keyframes ctawBg { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+@keyframes ctawWave { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@keyframes ctawGlow { from { transform:translate(0,0) scale(1); } to { transform:translate(-80px,60px) scale(1.15); } }
+@media (prefers-reduced-motion:reduce) { main:not(#_) .ctaw, main:not(#_) .ctaw::before, main:not(#_) .ctaw::after, main:not(#_) .ctaw .ctaw-glow { animation:none !important; } .ctaw-w, .ctaw-fade { opacity:1; transform:none; filter:none; transition:none; } }
+</style>
 </head>
 
 <body>
@@ -8021,7 +8044,7 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
     </section>
 
     <!-- CTA -->
-    <section class="sv-cta" aria-labelledby="ss-cta-title">
+    <section class="sv-cta ctaw" aria-labelledby="ss-cta-title"><span class="ctaw-glow" aria-hidden="true"></span>
       <svg class="sv-cta-lines" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 340 C 300 80, 900 80, 1220 340" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 9"/><path d="M-20 390 C 300 150, 900 150, 1220 390" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="3 9"/></svg>
       <span class="sv-kicker dms-pill"><span class="dms-kg">Discuss your residency plans with us</span></span>
       <h2 class="dms-sh" id="ss-cta-title">Secure your future with our Self-sponsorship Visa services today.</h2>
@@ -9299,5 +9322,10 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 })();
 </script>
 
+<script id="ctaw-js">
+(()=>{const S=document.querySelectorAll('.ctaw, .crx');S.forEach(sec=>{const h=sec.querySelector('h2');if(h&&!h.dataset.split){h.dataset.split=1;let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t)}else{const s=document.createElement('span');s.className='ctaw-w';s.style.setProperty('--wi',i++);s.textContent=t;f.append(s)}});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(h);}
+sec.querySelectorAll(':scope > p, :scope > .cta3, :scope .crx-in > p, :scope .crx-in > .cta3, :scope .crx-chip').forEach(e=>e.classList.add('ctaw-fade'));});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ctaw-in');io.unobserve(e.target)}}),{threshold:.35});S.forEach(s=>io.observe(s));})();
+</script>
 </body>
 </html>
