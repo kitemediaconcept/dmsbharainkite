@@ -11300,6 +11300,14 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
 .bvg-strip figure:hover img{transform:scale(1.06)}
 @media(max-width:760px){.bvg{padding-top:48px}.bvg-strip{grid-template-columns:repeat(2,1fr)}}
 </style>
+<style id="bvg-loop">
+.bvg-strip{display:block!important;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.bvg-track{display:flex;gap:14px;width:max-content;animation:bvgScroll 45s linear infinite}
+.bvg-strip:hover .bvg-track{animation-play-state:paused}
+.bvg-track figure{flex:0 0 auto;width:clamp(240px,24vw,340px);aspect-ratio:1/1.05!important}
+@keyframes bvgScroll{to{transform:translateX(calc(-50% - 7px))}}
+@media(prefers-reduced-motion:reduce){.bvg-track{animation:none}.bvg-strip{overflow-x:auto}}
+</style>
 </head>
 <body>
 <div class="dms-nav-outer-container">
@@ -11422,7 +11430,7 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
 
     <section class="bvg" aria-label="Discover Bahrain">
       <div class="bvg-in"><p class="bvg-lead">With friendly locals and a welcoming atmosphere, Bahrain is the perfect destination to make unforgettable memories <span>and capture those picture-perfect moments.</span></p></div>
-      <div class="bvg-strip"><figure><img src="assets/bvg-1.webp" alt="Bridge over Bahrain's turquoise waters at sunset" loading="lazy" decoding="async"></figure><figure><img src="assets/bvg-2.webp" alt="Modern waterfront architecture in Bahrain at dusk" loading="lazy" decoding="async"></figure><figure><img src="assets/bvg-3.webp" alt="Historic Bahrain fort" loading="lazy" decoding="async"></figure><figure><img src="assets/bvg-4.webp" alt="Manama skyline at night" loading="lazy" decoding="async"></figure></div>
+      <div class="bvg-strip"><div class="bvg-track"><figure><img src="assets/bvg-s1.webp" alt="Wooden pier with the Manama skyline" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s2.webp" alt="Al Fateh Grand Mosque" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s3.webp" alt="Al Jasra Handicrafts Centre with a traditional dhow" loading="lazy" decoding="async" style="object-position:40% center"></figure><figure><img src="assets/bvg-s4.webp" alt="Four Seasons tower on Bahrain Bay" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s5.webp" alt="Fishing boats with the Manama skyline at sunset" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s6.webp" alt="Bahrain Fort lit at dusk" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s7.webp" alt="Dhow with Bahrain flag sail and the World Trade Center" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s1.webp" aria-hidden="true" alt="Wooden pier with the Manama skyline" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s2.webp" aria-hidden="true" alt="Al Fateh Grand Mosque" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s3.webp" aria-hidden="true" alt="Al Jasra Handicrafts Centre with a traditional dhow" loading="lazy" decoding="async" style="object-position:40% center"></figure><figure><img src="assets/bvg-s4.webp" aria-hidden="true" alt="Four Seasons tower on Bahrain Bay" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s5.webp" aria-hidden="true" alt="Fishing boats with the Manama skyline at sunset" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s6.webp" aria-hidden="true" alt="Bahrain Fort lit at dusk" loading="lazy" decoding="async" style="object-position:center"></figure><figure><img src="assets/bvg-s7.webp" aria-hidden="true" alt="Dhow with Bahrain flag sail and the World Trade Center" loading="lazy" decoding="async" style="object-position:center"></figure></div></div>
     </section>
     <section class="bv" aria-label="Bahrain visa types">
       <div class="bv-sec" id="bv-evisa">
