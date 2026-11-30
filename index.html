@@ -7519,6 +7519,11 @@ main .lmx-g .lmx-img img, main .mlx-card .mlx-img img { -webkit-mask-image:linea
 .cq-dd-list li:hover, .cq-dd-list li.is-hl { background:rgba(25,179,90,.12); color:#073f2c; }
 .cq-dd-list li[aria-selected="true"] { background:linear-gradient(135deg,rgba(25,179,90,.9),rgba(7,63,44,.9)); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.3); }
 </style>
+<style id="img-fade-lighter">
+main:not(#_) .mlx-img::after, main:not(#_) .lmx-img::after, main:not(#_) .bcx-img::after { background:linear-gradient(180deg,rgba(255,255,255,0) 50%,rgba(255,255,255,.55) 70%,rgba(255,255,255,.95) 86%,#fff 94%,#fff 100%) !important; }
+main:not(#_) .lmx-g .lmx-img img, main:not(#_) .mlx-card .mlx-img img { -webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; }
+main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:hidden !important; }
+</style>
 </head>
 
 <body>

@@ -7391,6 +7391,11 @@ main:not(#_) .lmx-g .lmx-img, main:not(#_) .mlx-card .mlx-img { width:100% !impo
 main .lmx-g .lmx-img::after, main .mlx-card .mlx-img::after { bottom:-1px !important; box-shadow:0 1px 0 #fff; }
 main .lmx-g .lmx-img img, main .mlx-card .mlx-img img { -webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.35) 75%,transparent 98%) !important; mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.35) 75%,transparent 98%) !important; } main .lmx-g .lmx-img::after, main .mlx-card .mlx-img::after { left:-3px !important; right:-3px !important; width:auto !important; }
 </style>
+<style id="img-fade-lighter">
+main:not(#_) .mlx-img::after, main:not(#_) .lmx-img::after, main:not(#_) .bcx-img::after { background:linear-gradient(180deg,rgba(255,255,255,0) 50%,rgba(255,255,255,.55) 70%,rgba(255,255,255,.95) 86%,#fff 94%,#fff 100%) !important; }
+main:not(#_) .lmx-g .lmx-img img, main:not(#_) .mlx-card .mlx-img img { -webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; }
+main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:hidden !important; }
+</style>
 </head>
 
 <body>
