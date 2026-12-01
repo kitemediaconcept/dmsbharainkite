@@ -11290,6 +11290,39 @@ main:not(#_) .lmx-g .lmx-img img, main:not(#_) .mlx-card .mlx-img img { -webkit-
 main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:hidden !important; }
 </style>
 <style id="lv-css">.bv-tagline{margin:-4px 0 12px;font-weight:600;color:#0d6b3a;font-size:18px}.bv-assist{margin:0;color:#3d4a43;line-height:1.6;font-size:15.5px}.bv-intro{padding-bottom:0}</style>
+<style id="lvc-css">
+.lv-cards-wrap{max-width:1180px!important}
+.lvc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lvc{position:relative;overflow:hidden;border-radius:30px;min-height:660px;display:flex;align-items:flex-end;isolation:isolate;box-shadow:0 24px 50px -24px rgba(7,40,26,.35);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.lvc:hover{transform:translateY(-6px)}
+.lvc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;z-index:-2;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.lvc:hover .lvc-bg{transform:scale(1.05)}
+.lvc-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,40,28,0) 0%,rgba(9,40,28,0) 36%,rgba(9,40,28,.55) 52%,rgba(8,38,26,.92) 70%,rgba(7,32,22,.97) 100%)}
+.lvc-in{padding:30px 30px 30px;color:#fff;width:100%}
+.lvc-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:18px}
+.lvc-ic svg{width:24px;height:24px;fill:none;stroke:#8fe3ad;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lvc h3{margin:0 0 6px!important;font-size:clamp(22px,2vw,27px)!important;font-weight:500;letter-spacing:-.02em;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.lvc-tag{margin:0 0 18px;font-size:14.5px;color:#a7ecc0;font-weight:500}
+.lvc ul,.lv-assist ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lvc li,.lv-assist li{display:flex;gap:11px;align-items:flex-start}
+.lvc li i,.lv-assist li i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#7fdc9f;margin-top:1px}
+.lvc li i svg,.lv-assist li i svg{width:13px;height:13px;fill:none;stroke:#0b3b26;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lvc li b,.lv-assist li b{display:block;font-weight:600;font-size:15px;color:#fff}
+.lvc li span,.lv-assist li span{font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.78)}
+.lvc-cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:500;text-decoration:none;transition:background .3s}
+.lvc-cta:hover{background:#16a34a;border-color:#16a34a}
+.lvc-cta svg,.lv-assist-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lv-assist-wrap{max-width:1180px!important}
+.lv-assist{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(30px,4vw,52px);border-radius:32px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#22c55e 0%,#15803d 42%,#0b4d2d 100%);box-shadow:0 30px 60px -30px rgba(10,77,45,.6)}
+.lv-assist-k{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-weight:500}
+.lv-assist h2{color:#fff!important;-webkit-text-fill-color:#fff!important;margin:14px 0 10px!important;font-size:clamp(28px,3.2vw,42px)!important;letter-spacing:-.03em}
+.lv-assist-h p{color:rgba(255,255,255,.85);margin:0 0 22px;line-height:1.6}
+.lv-assist-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#fff;color:#0b4d2d;font-weight:600;font-size:15px;text-decoration:none}
+.lv-assist ul{grid-template-columns:1fr 1fr;gap:18px 22px}
+.lv-assist li i{background:#fff}
+@media(max-width:980px){.lvc-grid{grid-template-columns:1fr}.lvc{min-height:600px}.lv-assist{grid-template-columns:1fr}}
+@media(max-width:560px){.lv-assist ul{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="dms-nav-outer-container">
@@ -11413,30 +11446,8 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
       <div class="bv-sec bv-intro">
         <p class="bv-lead">We assist with eligibility assessment, documentation, application submission, renewals, and coordination with the Labour Market Regulatory Authority (LMRA) and other relevant authorities.</p>
       </div>
-      <div class="bv-sec" id="lv-investor">
-        <span class="bv-k">01 · Investor</span>
-        <h2>LMRA Investor Visa</h2>
-        <p class="bv-tagline">Establish your business presence in Bahrain.</p>
-        <p class="bv-lead">The Bahrain LMRA Investor Visa is a residence and work permit route for eligible foreign investors who own or hold shares in a Bahrain-registered business. It allows qualifying investors to reside in Bahrain and manage their business activities in accordance with applicable regulations.</p>
-        <div class="bv-grid bv-one"><article class="bv-card"><h4>How DMS can assist</h4><p class="bv-assist">We provide support for investor visa applications, renewals, documentation verification, company and LMRA record coordination, and application follow-up.</p></article></div>
-        <div class="bv-cta"><a class="pcc-btn" href="https://wa.me/97317290001?text=Hi%20DMS%2C%20I%20need%20help%20with%20an%20LMRA%20investor%20visa" target="_blank" rel="noopener">Apply for an investor visa<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a></div>
-      </div>
-      <div class="bv-sec" id="lv-employment">
-        <span class="bv-k">02 · Employment</span>
-        <h2>LMRA Employment Visa</h2>
-        <p class="bv-tagline">Bring the right professionals into your business.</p>
-        <p class="bv-lead">The Bahrain LMRA Employment Visa is an employer-sponsored work permit and associated residence authorization for foreign nationals employed by businesses in Bahrain. It enables eligible expatriate employees to work legally for their sponsoring employer, subject to LMRA approval and applicable employment regulations.</p>
-        <div class="bv-grid bv-one"><article class="bv-card"><h4>How DMS can assist</h4><p class="bv-assist">DMS supports businesses with employment visa applications, new work permits, renewals, employee transfers, documentation, status updates, and coordination of relevant formalities.</p></article></div>
-        <div class="bv-cta"><a class="pcc-btn" href="https://wa.me/97317290001?text=Hi%20DMS%2C%20I%20need%20help%20with%20an%20LMRA%20employment%20visa" target="_blank" rel="noopener">Apply for an employment visa<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a></div>
-      </div>
-      <div class="bv-sec" id="lv-family">
-        <span class="bv-k">03 · Family</span>
-        <h2>LMRA Family Visa</h2>
-        <p class="bv-tagline">Bring your loved ones closer.</p>
-        <p class="bv-lead">The Bahrain LMRA Family Visa allows eligible expatriate employees residing and working in Bahrain to sponsor qualifying family members for residence in the Kingdom. Family residence applications for eligible workers are generally processed through the employer using the LMRA Expatriate Management System, subject to the applicable residency requirements.</p>
-        <div class="bv-grid bv-one"><article class="bv-card"><h4>How DMS can assist</h4><p class="bv-assist">Our team assists with family visa applications, dependent residence renewals, supporting-document preparation, eligibility review, application tracking, and coordination with the relevant authorities.</p></article></div>
-        <div class="bv-cta"><a class="pcc-btn" href="https://wa.me/97317290001?text=Hi%20DMS%2C%20I%20need%20help%20with%20an%20LMRA%20family%20visa" target="_blank" rel="noopener">Apply for a family visa<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a></div>
-      </div>
+      <div class="bv-sec lv-cards-wrap"><div class="lvc-grid"><article class="lvc" id="lv-investor"><img class="lvc-bg" src="assets/lv-investor.webp" alt="" loading="lazy" decoding="async"><span class="lvc-shade" aria-hidden="true"></span><div class="lvc-in"><span class="lvc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/></svg></span><h3>LMRA Investor Visa</h3><p class="lvc-tag">Establish your business presence in Bahrain.</p><ul><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>Residence &amp; work permit</b>For foreign investors who own or hold shares in a Bahrain company.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>Manage your business</b>Live in Bahrain and run your business activities.</span></li></ul><a class="lvc-cta" href="https://wa.me/97317290001?text=Hi%20DMS%2C%20I%20need%20help%20with%20an%20LMRA%20investor%20visa" target="_blank" rel="noopener">Apply for investor visa<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></article><article class="lvc" id="lv-employment"><img class="lvc-bg" src="assets/lv-employment.webp" alt="" loading="lazy" decoding="async"><span class="lvc-shade" aria-hidden="true"></span><div class="lvc-in"><span class="lvc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><h3>LMRA Employment Visa</h3><p class="lvc-tag">Bring the right professionals into your business.</p><ul><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>Employer-sponsored permit</b>Work permit and residence for expatriate employees.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>Work legally</b>For the sponsoring employer, subject to LMRA approval.</span></li></ul><a class="lvc-cta" href="https://wa.me/97317290001?text=Hi%20DMS%2C%20I%20need%20help%20with%20an%20LMRA%20employment%20visa" target="_blank" rel="noopener">Apply for employment visa<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></article><article class="lvc" id="lv-family"><img class="lvc-bg" src="assets/lv-family.webp" alt="" loading="lazy" decoding="async"><span class="lvc-shade" aria-hidden="true"></span><div class="lvc-in"><span class="lvc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 8 0"/></svg></span><h3>LMRA Family Visa</h3><p class="lvc-tag">Bring your loved ones closer.</p><ul><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>Sponsor your family</b>Residence for qualifying family members in the Kingdom.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>Processed via employer</b>Through the LMRA Expatriate Management System.</span></li></ul><a class="lvc-cta" href="https://wa.me/97317290001?text=Hi%20DMS%2C%20I%20need%20help%20with%20an%20LMRA%20family%20visa" target="_blank" rel="noopener">Apply for family visa<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></article></div></div>
+      <div class="bv-sec lv-assist-wrap"><div class="lv-assist"><div class="lv-assist-h"><span class="lv-assist-k">Our support</span><h2>How DMS can assist</h2><p>One team for every LMRA visa: from eligibility check to approval and renewal.</p><a class="lv-assist-btn" href="#contact">Talk to DMS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><ul><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>Investor visas</b>Applications, renewals, document verification and company &amp; LMRA record coordination.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>Employment visas</b>New work permits, renewals, employee transfers and status updates.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>Family visas</b>Dependent applications and renewals, document preparation and eligibility review.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span><b>End-to-end follow-up</b>Application tracking and coordination with LMRA and NPRA.</span></li></ul></div></div>
       <div class="bv-sec bv-help">
         <span class="bv-k">Why DMS</span>
         <h2>Why choose DMS for Bahrain visa services?</h2>
