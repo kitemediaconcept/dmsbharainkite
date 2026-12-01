@@ -7638,7 +7638,7 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
     <section class="ab-hero ab40-hero" aria-labelledby="ab-hero-title">
       <div class="ab40-top">
         <div class="ab40" role="img" aria-label="40 years of expertise">
-          <img class="ab40-img" src="assets/forty-logo-v3.webp" alt="" width="900" height="1029" fetchpriority="high">
+          <video class="ab40-img forty-vid" src="assets/video/forty-build.mp4" poster="assets/video/forty-build-poster.webp" width="848" height="1030" muted playsinline preload="auto" aria-label="40 Years of Expertise" style="background:#fff;object-fit:contain"></video>
           
           <span class="ab40-count" aria-hidden="true" data-ab40="40">40</span>
         </div>
@@ -9115,5 +9115,6 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 </script>
 
 <script id="ab-sky-js">(()=>{const v=document.querySelector(".ab-sky-vid");if(!v)return;v.playbackRate=1;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){v.currentTime=0;v.play().catch(()=>{});o.disconnect()}},{threshold:.35}).observe(v)})();</script>
+<script id="forty-vid-js">(()=>{document.querySelectorAll(".forty-vid").forEach(v=>{new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){v.currentTime=0;v.play().catch(()=>{});o.disconnect()}},{threshold:.4}).observe(v)})})();</script>
 </body>
 </html>

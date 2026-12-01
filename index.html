@@ -7524,6 +7524,7 @@ main:not(#_) .mlx-img::after, main:not(#_) .lmx-img::after, main:not(#_) .bcx-im
 main:not(#_) .lmx-g .lmx-img img, main:not(#_) .mlx-card .mlx-img img { -webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.45) 84%,transparent 99%) !important; }
 main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:hidden !important; }
 </style>
+<style id="forty-vid-css">.abr-forty video.forty-vid{display:block;width:100%!important;height:100%!important;object-fit:contain}.abr-forty{aspect-ratio:848/1030!important}</style>
 </head>
 
 <body>
@@ -7796,7 +7797,7 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
         <span class="abr-pill">About us</span>
         <h2 class="abr-title">Your strategic partner in Bahrain.</h2>
         <div class="abr-forty" role="img" aria-label="40 years of expertise">
-          <img src="assets/forty-logo-v3.webp" alt="" width="900" height="1029" loading="lazy">
+          <video class="forty-vid" src="assets/video/forty-build.mp4" poster="assets/video/forty-build-poster.webp" width="848" height="1030" muted playsinline preload="auto" aria-label="40 Years of Expertise" style="background:#fff;object-fit:contain"></video>
           <span class="abr-count" aria-hidden="true"><span data-count40="40">40</span></span>
         </div>
         
@@ -11243,5 +11244,6 @@ ul.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;se
 btn.addEventListener('keydown',e=>{let i=sel.selectedIndex;if(e.key==='ArrowDown'){i=Math.min(sel.options.length-1,i+1)}else if(e.key==='ArrowUp'){i=Math.max(0,i-1)}else if(e.key==='Escape'){open(false);return}else return;e.preventDefault();sel.selectedIndex=i;sync();});
 document.addEventListener('click',e=>{if(!w.contains(e.target))open(false)});sel.addEventListener('change',sync);sync();});})();
 </script>
+<script id="forty-vid-js">(()=>{document.querySelectorAll(".forty-vid").forEach(v=>{new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){v.currentTime=0;v.play().catch(()=>{});o.disconnect()}},{threshold:.4}).observe(v)})})();</script>
 </body>
 </html>
