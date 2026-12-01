@@ -7673,7 +7673,7 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
         </div>
       </div>
       <div class="ab40-people">
-        <img src="assets/about-skyline-docs.webp?v=4" alt="Bahrain skyline with Bahrain fort, World Trade Center and Financial Harbour towers" width="2172" height="515" fetchpriority="high" decoding="async">
+        <video class="ab-sky-vid" src="assets/video/about-skyline.mp4" poster="assets/video/about-skyline-poster.webp" width="1512" height="400" muted playsinline preload="auto" aria-label="Bahrain skyline with Bahrain fort, World Trade Center and Financial Harbour towers" style="display:block;width:100%;height:auto;background:#fff"></video>
       </div>
     </section>
     <!-- OVERVIEW -->
@@ -9093,5 +9093,6 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 })();
 </script>
 
+<script id="ab-sky-js">(()=>{const v=document.querySelector(".ab-sky-vid");if(!v)return;v.playbackRate=1;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){v.currentTime=0;v.play().catch(()=>{});o.disconnect()}},{threshold:.35}).observe(v)})();</script>
 </body>
 </html>
