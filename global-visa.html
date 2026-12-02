@@ -9326,5 +9326,6 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 <script id="gvd-sl-js">
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.gvd-photo').forEach((card,ci)=>{const im=[...card.querySelectorAll(':scope > .gvd-sl')];if(im.length<2)return;im.forEach(x=>x.loading='eager');let i=0;setTimeout(()=>setInterval(()=>{if(document.hidden)return;const old=im[i];i=(i+1)%im.length;const nx=im[i];im.forEach(x=>{if(x!==old&&x!==nx)x.classList.remove('is-prev','is-on')});old.classList.remove('is-on');old.classList.add('is-prev');nx.classList.remove('is-prev');old.after(nx);void nx.offsetWidth;nx.classList.add('is-on');setTimeout(()=>{if(!old.classList.contains('is-on'))old.classList.remove('is-prev')},2000);},5000),ci*900);});})();
 </script>
+<script id="m-head-cap">(()=>{const run=()=>{if(innerWidth>760)return;document.querySelectorAll("main h1, main h2").forEach(h=>{const cap=h.tagName==="H1"?30:28;h.style.removeProperty("font-size");const fs=parseFloat(getComputedStyle(h).fontSize);if(fs>cap){h.style.setProperty("font-size",cap+"px","important");h.style.setProperty("line-height","1.12","important")}})};addEventListener("load",run);run()})();</script>
 </body>
 </html>

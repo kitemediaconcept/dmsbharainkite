@@ -9330,5 +9330,6 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 sec.querySelectorAll(':scope > p, :scope > .cta3, :scope .crx-in > p, :scope .crx-in > .cta3, :scope .crx-chip').forEach(e=>e.classList.add('ctaw-fade'));});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ctaw-in');io.unobserve(e.target)}}),{threshold:.35});S.forEach(s=>io.observe(s));})();
 </script>
+<script id="m-head-cap">(()=>{const run=()=>{if(innerWidth>760)return;document.querySelectorAll("main h1, main h2").forEach(h=>{const cap=h.tagName==="H1"?30:28;h.style.removeProperty("font-size");const fs=parseFloat(getComputedStyle(h).fontSize);if(fs>cap){h.style.setProperty("font-size",cap+"px","important");h.style.setProperty("line-height","1.12","important")}})};addEventListener("load",run);run()})();</script>
 </body>
 </html>
