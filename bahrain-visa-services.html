@@ -14048,6 +14048,6 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 </script>
 
 <script id="m-head-cap">(()=>{const run=()=>{if(innerWidth>760)return;document.querySelectorAll("main h1, main h2").forEach(h=>{const cap=h.tagName==="H1"?30:28;h.style.removeProperty("font-size");const fs=parseFloat(getComputedStyle(h).fontSize);if(fs>cap){h.style.setProperty("font-size",cap+"px","important");h.style.setProperty("line-height","1.12","important")}})};addEventListener("load",run);run()})();</script>
-<script id="bvx-slide-js">(()=>{const g=document.querySelector('.bvx .bvx-g');if(!g)return;const t=document.createElement('div');t.className='bvx-trk';[...g.children].forEach(c=>t.append(c));[...t.children].forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');t.append(d)});g.append(t);g.classList.add('is-slide')})();</script>
+<script id="bvx-slide-js">(()=>{document.querySelectorAll('.bvx .bvx-g').forEach((g,gi)=>{const t=document.createElement('div');t.className='bvx-trk';const orig=[...g.children];orig.forEach(c=>t.append(c));let base=[...t.children];while(base.length<8){orig.forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');t.append(d)});base=[...t.children]}base.forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');t.append(d)});if(gi%2)t.style.animationDirection='reverse';g.append(t);g.classList.add('is-slide')})})();</script>
 </body>
 </html>
