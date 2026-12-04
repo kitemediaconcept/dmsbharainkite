@@ -11365,6 +11365,14 @@ main:not(#_) .msr-band:has(.bv-hero-img) .msr-tag:nth-child(2){background:linear
 main:not(#_) .msr-band:has(.bv-hero-img) .msr-tag i,main:not(#_) .msr-band:has(.bv-hero-img) .msr-tag::before,main:not(#_) .msr-band:has(.bv-hero-img) .msr-tag::after{display:none!important}
 }
 </style>
+<style id="bvx-slide">
+.bvx-g.is-slide{display:block!important;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);padding:10px 0 30px;margin-bottom:24px!important}
+.bvx-g.is-slide .bvx-trk{display:flex;gap:18px;width:max-content;animation:bvxRun 50s linear infinite}
+.bvx-g.is-slide:hover .bvx-trk{animation-play-state:paused}
+.bvx-g.is-slide figure{flex:0 0 auto;width:clamp(220px,22vw,270px)}
+@keyframes bvxRun{to{transform:translateX(calc(-50% - 9px))}}
+@media(prefers-reduced-motion:reduce){.bvx-g.is-slide .bvx-trk{animation:none}.bvx-g.is-slide{overflow-x:auto}}
+</style>
 </head>
 <body>
 <div class="dms-nav-outer-container">
@@ -14040,5 +14048,6 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 </script>
 
 <script id="m-head-cap">(()=>{const run=()=>{if(innerWidth>760)return;document.querySelectorAll("main h1, main h2").forEach(h=>{const cap=h.tagName==="H1"?30:28;h.style.removeProperty("font-size");const fs=parseFloat(getComputedStyle(h).fontSize);if(fs>cap){h.style.setProperty("font-size",cap+"px","important");h.style.setProperty("line-height","1.12","important")}})};addEventListener("load",run);run()})();</script>
+<script id="bvx-slide-js">(()=>{const g=document.querySelector('.bvx .bvx-g');if(!g)return;const t=document.createElement('div');t.className='bvx-trk';[...g.children].forEach(c=>t.append(c));[...t.children].forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');t.append(d)});g.append(t);g.classList.add('is-slide')})();</script>
 </body>
 </html>
