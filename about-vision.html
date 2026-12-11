@@ -7400,6 +7400,10 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
 </style>
 <style id="dg-visa-3col">@media(min-width:861px){.dg-grid[data-menu="visa"]{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;width:100%!important;max-width:none!important}.dg-grid[data-menu="visa"] .dg-column:first-child{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-auto-flow:column;column-gap:28px}.dg-grid[data-menu="visa"] .dg-column:first-child .dg-heading{grid-column:1/-1;grid-row:1}}</style>
 <style id="abp-mob-gap">@media(max-width:760px){html body main .abp{padding-top:36px!important}html body main .abp h1{margin-top:6px!important}}</style>
+<style id="avx-bou-css">@keyframes bou-in{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes bou-out{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(-14px);filter:blur(8px)}}
+.bou-w{display:inline-block;margin-right:.25em;color:#0b1f16;-webkit-text-fill-color:#0b1f16}#avx-title>.bou-w{background:none!important;-webkit-text-fill-color:#0b1f16!important;color:#0b1f16!important}#avx-title span>.bou-w{background:linear-gradient(90deg,#0d7a45,#22c55e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media(max-width:760px){#avx-title.bou-ready .bou-w{opacity:0}#avx-title.bou-in .bou-w{animation:bou-in 570ms cubic-bezier(.22,1,.36,1) calc(var(--i)*133ms) both}#avx-title.bou-out .bou-w{animation:bou-out 470ms cubic-bezier(.64,0,.78,0) calc(var(--i)*133ms) forwards}}
+@media(prefers-reduced-motion:reduce){#avx-title .bou-w{animation:none!important;opacity:1!important}}</style>
 </head>
 
 <body>
@@ -9000,5 +9004,6 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 </script>
 
 <script id="m-head-cap">(()=>{const run=()=>{if(innerWidth>760)return;document.querySelectorAll("main h1, main h2").forEach(h=>{const cap=h.tagName==="H1"?30:28;h.style.removeProperty("font-size");const fs=parseFloat(getComputedStyle(h).fontSize);if(fs>cap){h.style.setProperty("font-size",cap+"px","important");h.style.setProperty("line-height","1.12","important")}})};addEventListener("load",run);run()})();</script>
+<script id="avx-bou-js">(function(){var h=document.getElementById('avx-title');if(!h||!matchMedia('(max-width:760px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w.trim())return;var sp=document.createElement('span');sp.className='bou-w';sp.style.setProperty('--i',i++);sp.textContent=w;f.appendChild(sp)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(h);var n=i;h.classList.add('bou-ready');var t,run=false;function cycle(){h.classList.remove('bou-out');void h.offsetWidth;h.classList.add('bou-in');t=setTimeout(function(){h.classList.remove('bou-in');void h.offsetWidth;h.classList.add('bou-out');t=setTimeout(cycle,470+n*133+400)},570+n*133+2200)}new IntersectionObserver(function(e){if(e[0].isIntersecting&&!run){run=true;cycle()}else if(!e[0].isIntersecting&&run){run=false;clearTimeout(t);h.classList.remove('bou-out');h.classList.add('bou-in')}},{threshold:.4}).observe(h)})();</script>
 </body>
 </html>
