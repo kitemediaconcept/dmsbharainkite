@@ -11301,6 +11301,13 @@ main:not(#_) .msr-band .msr-tag i,main:not(#_) .msr-band .msr-tag::before,main:n
 }
 </style>
 <style id="msr-dark-many">@media(min-width:861px){main:not(#_) .msr-band .msr-tags:has(.msr-tag:nth-child(6)){display:grid!important;grid-template-columns:1fr 1fr;column-gap:28px!important;row-gap:4px!important;max-width:50%!important}main:not(#_) .msr-band .msr-tags:has(.msr-tag:nth-child(6)) .msr-tag{font-size:clamp(18px,1.7vw,24px)!important}}</style>
+<style id="msr-mob-dark">@media(max-width:860px){html body main:not(#_):not(#__) .msr-band{background:linear-gradient(180deg,#0f2f20 0%,#0a1f15 55%,#06140e 100%)!important;border:0!important}
+html body main:not(#_):not(#__) .msr-band::after,html body main:not(#_):not(#__) .msr-band::before{background:none!important;opacity:0!important}html body main:not(#_):not(#__) .msr-band .msr-photo{opacity:1!important;filter:none!important;mix-blend-mode:normal!important;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 62%,transparent 100%)!important}
+html body main:not(#_):not(#__) .msr-band .msr-tags{display:grid!important;grid-template-columns:max-content max-content!important;grid-template-rows:repeat(var(--mr,3),auto)!important;grid-auto-flow:column!important;column-gap:26px!important;row-gap:6px!important;justify-content:start!important;padding:14px 20px 24px!important;margin-top:0!important;position:relative!important;z-index:3!important;background:none!important}
+html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag{background:none!important;border:0!important;box-shadow:none!important;padding:0 2px!important;margin:0!important;overflow:visible!important;text-indent:0!important;min-height:0!important;backdrop-filter:none!important;font:600 clamp(13px,3.9vw,15.5px)/1.45 Inter,sans-serif!important;letter-spacing:-.01em!important;color:#fff!important;-webkit-text-fill-color:#fff!important;white-space:nowrap!important;width:auto!important;transform:none!important}
+html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag i,html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag svg,html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag img,html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag::before,html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag::after{display:none!important}
+html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag.mg,html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag.mg *{background:linear-gradient(120deg,#22c55e 0%,#4ade80 55%,#a7f3c4 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag:not(.mg) *{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}}</style>
 </head>
 <body>
 <div class="dms-nav-outer-container">
@@ -13965,5 +13972,6 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 </script>
 
 <script id="m-head-cap">(()=>{const run=()=>{if(innerWidth>760)return;document.querySelectorAll("main h1, main h2").forEach(h=>{const cap=h.tagName==="H1"?30:28;h.style.removeProperty("font-size");const fs=parseFloat(getComputedStyle(h).fontSize);if(fs>cap){h.style.setProperty("font-size",cap+"px","important");h.style.setProperty("line-height","1.12","important")}})};addEventListener("load",run);run()})();</script>
+<script id="msr-mob-dark-js">(function(){document.querySelectorAll('.msr-band .msr-tags').forEach(function(t){var a=t.querySelectorAll('.msr-tag'),n=a.length;if(!n)return;var r=Math.ceil(n/2);t.style.setProperty('--mr',n<=1?1:r);a.forEach(function(x,i){if(i>=r)x.classList.add('mg')});function fit(){if(!matchMedia('(max-width:860px)').matches)return;t.style.removeProperty('grid-template-columns');t.style.setProperty('--mr',r);if(t.scrollWidth>t.clientWidth+1){t.style.setProperty('grid-template-columns','1fr','important');t.style.setProperty('--mr',n)}}fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)})})();</script>
 </body>
 </html>
