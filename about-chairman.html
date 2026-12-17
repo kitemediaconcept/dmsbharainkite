@@ -8222,7 +8222,7 @@ main:not(#_) .abch-wrap p{max-width:none!important}
 
         active = dropdown;
 
-        if (dropdown && !reduced.matches) {
+        if (dropdown && !reduced.matches && !previous) {
           const panel = dropdown.querySelector(".dg-panel");
 
           if (typeof panel.animate === "function") {

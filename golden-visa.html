@@ -8462,7 +8462,7 @@ html body main:not(#_) .gdb-band .gdb-tag:nth-child(n+3){background:linear-gradi
 
         active = dropdown;
 
-        if (dropdown && !reduced.matches) {
+        if (dropdown && !reduced.matches && !previous) {
           const panel = dropdown.querySelector(".dg-panel");
 
           if (typeof panel.animate === "function") {

@@ -8400,7 +8400,7 @@ html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag:not(.mg) *{color:#f
 
         active = dropdown;
 
-        if (dropdown && !reduced.matches) {
+        if (dropdown && !reduced.matches && !previous) {
           const panel = dropdown.querySelector(".dg-panel");
 
           if (typeof panel.animate === "function") {

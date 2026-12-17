@@ -8696,7 +8696,7 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
 
         active = dropdown;
 
-        if (dropdown && !reduced.matches) {
+        if (dropdown && !reduced.matches && !previous) {
           const panel = dropdown.querySelector(".dg-panel");
 
           if (typeof panel.animate === "function") {
