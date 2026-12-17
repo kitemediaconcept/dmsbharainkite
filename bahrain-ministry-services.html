@@ -9599,7 +9599,7 @@ html body main:not(#_):not(#__) .msr-band .msr-tags .msr-tag:not(.mg) *{color:#f
           <div class="msr-side">
             <p class="msr-desc">LMRA, CIO, immigration, GOSI, MOIC and more. We prepare, submit and follow up on your government applications and renewals, so you don't have to.</p>
             <div class="msr-btns">
-              <button class="msr-btn" id="explore-button" type="button" aria-haspopup="dialog" aria-controls="services-dialog">Explore services<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></button>
+              <button class="msr-btn" id="explore-button" type="button" >Explore services<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></button>
               <a class="msr-btn is-ghost" href="#contact">Talk to DMS</a>
             </div>
           </div>
@@ -14751,5 +14751,6 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 
 <script id="m-head-cap">(()=>{const run=()=>{if(innerWidth>760)return;document.querySelectorAll("main h1, main h2").forEach(h=>{const cap=h.tagName==="H1"?30:28;h.style.removeProperty("font-size");const fs=parseFloat(getComputedStyle(h).fontSize);if(fs>cap){h.style.setProperty("font-size",cap+"px","important");h.style.setProperty("line-height","1.12","important")}})};addEventListener("load",run);run()})();</script>
 <script id="msr-mob-dark-js">(function(){document.querySelectorAll('.msr-band .msr-tags').forEach(function(t){var a=t.querySelectorAll('.msr-tag'),n=a.length;if(!n)return;var r=Math.ceil(n/2);t.style.setProperty('--mr',n<=1?1:r);a.forEach(function(x,i){if(i>=r)x.classList.add('mg')});function fit(){if(!matchMedia('(max-width:860px)').matches)return;t.style.removeProperty('grid-template-columns');t.style.setProperty('--mr',r);if(t.scrollWidth>t.clientWidth+1){t.style.setProperty('grid-template-columns','1fr','important');t.style.setProperty('--mr',n)}}fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)})})();</script>
+<script id="explore-scroll-js">(function(){var b=document.getElementById('explore-button');if(!b)return;b.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();var h=b.closest('section')||b.parentElement;while(h&&h.parentElement&&h.parentElement.tagName!=='MAIN'&&h.parentElement!==document.body)h=h.parentElement;var t=h&&h.nextElementSibling;while(t&&(!t.offsetHeight||t.tagName==='SCRIPT'||t.tagName==='STYLE'))t=t.nextElementSibling;if(t){var y=t.getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:'smooth'})}},true)})();</script>
 </body>
 </html>
