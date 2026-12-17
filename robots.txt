@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /subsequent-sections.html
+
+Sitemap: https://dmsbharainkite.vercel.app/sitemap.xml
