@@ -7951,31 +7951,84 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
     @media (prefers-reduced-motion: reduce) { .tp-v2 .tp-card { animation:none; } }
   </style>
   <!-- TRUSTED BY SECTORS -->
-  <section class="tp-v2" aria-labelledby="tp-title">
-    <h2 id="tp-title" class="tp-title">Trusted by global leading partners</h2>
-    <ul class="tp-grid">
-        <li class="tp-card" tabindex="0" style="--i:0">
-          <span class="tp-name">Petroleum<br>Companies</span>
-          <svg class="tp-ico tp-ico-petroleum" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 44h40"/><path d="M14 44 19 22h4l5 22"/><path d="M16.5 33h9M15.5 38h11"/><path d="M5 18 36 9"/><path d="M5 18c-2.5 0-3.5 3-2 6l3 4"/><path d="M36 9v8"/><circle cx="6" cy="34" r="1.6"/><path d="M6 30v14"/><rect x="31" y="27" width="12" height="17" rx="1.5"/><path d="M37 32c-1.6 2-2.4 3.2-2.4 4.2a2.4 2.4 0 0 0 4.8 0c0-1-.8-2.2-2.4-4.2z"/></svg>
-        </li>
-        <li class="tp-card" tabindex="0" style="--i:1">
-          <span class="tp-name">Corporate</span>
-          <svg class="tp-ico tp-ico-corporate" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 44h40"/><rect x="16" y="8" width="16" height="36"/><path d="M20 4h8v4"/><rect x="6" y="18" width="10" height="26"/><rect x="32" y="18" width="10" height="26"/><path d="M20 14h2M26 14h2M20 19h2M26 19h2M9 23h2M9 28h2M37 23h2M37 28h2"/><circle cx="24" cy="30" r="3"/><path d="M19 44v-4a5 5 0 0 1 10 0v4"/></svg>
-        </li>
-        <li class="tp-card" tabindex="0" style="--i:2">
-          <span class="tp-name">Schools &amp; Universities</span>
-          <svg class="tp-ico tp-ico-school" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 44h40"/><path d="M8 44V24h32v20"/><path d="M5 24 24 12l19 12"/><path d="M24 12V3h7l-2 2.5 2 2.5h-7"/><circle cx="24" cy="24" r="4"/><path d="M24 22v2.2l1.4 1"/><path d="M21 44v-8h6v8"/><path d="M12 29h5v4h-5zM31 29h5v4h-5zM12 36h5v4h-5zM31 36h5v4h-5z"/></svg>
-        </li>
-        <li class="tp-card" tabindex="0" style="--i:3">
-          <span class="tp-name">Investment<br>Banks</span>
-          <svg class="tp-ico tp-ico-invest" viewBox="0 0 48 48" aria-hidden="true"><circle cx="26" cy="16" r="8"/><path d="M28.5 12.5c-.6-1-1.5-1.5-2.7-1.5-1.6 0-2.8.9-2.8 2.2 0 3.2 5.7 1.6 5.7 4.8 0 1.3-1.2 2.3-2.9 2.3-1.3 0-2.4-.6-3-1.6M25.8 9.5v13"/><path d="M26 2v3M21 3l.8 2.6M31 3l-.8 2.6"/><path d="M4 32h7v13H4z"/><path d="M11 34h6c2 0 3.5 1 4.5 2.5H29a3 3 0 0 1 0 6H18"/><path d="M29 39.5 40 33a3 3 0 0 1 4 4.5L30 45H11"/></svg>
-        </li>
-        <li class="tp-card" tabindex="0" style="--i:4">
-          <span class="tp-name">Commercial<br>Banks</span>
-          <svg class="tp-ico tp-ico-bank" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 44h40M6 40h36"/><path d="M5 18 24 6l19 12z"/><circle cx="24" cy="13" r="2"/><path d="M6 18h36v3H6z"/><path d="M11 21v19M17 21v19M24 21v19M31 21v19M37 21v19"/></svg>
-        </li>
-    </ul>
-  </section>
+<style id="dms-sectors-css">
+.dms-sectors{--g:#0d9b49;--deep:#006442;--ink:#10291f;position:relative;isolation:isolate;padding:clamp(48px,7vw,88px) 0 clamp(44px,6vw,76px);overflow:hidden;overflow:clip;container-type:inline-size;background:linear-gradient(120deg,#f5fbf7,#dcf0e3);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.dms-sectors *,.dms-sectors *::before{box-sizing:border-box;min-width:0}
+.dms-sectors .dms-title{margin:0 16px clamp(28px,4vw,44px);padding:0;text-align:center;color:var(--deep);font:500 clamp(24px,2.6vw,32px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.022em;text-wrap:balance}
+.dms-sectors .dms-stage{--w:min(780px,54cqw);--ar:2;position:relative;height:calc(var(--w)/var(--ar));touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dms-sectors .dms-stage.is-drag{cursor:grabbing}
+.dms-sectors .dms-scard{position:absolute;left:50%;top:0;width:var(--w);height:100%;margin:0 0 0 calc(var(--w)/-2);padding:0;overflow:hidden;border-radius:30px;background:#dfe9e3;will-change:transform;box-shadow:0 22px 46px -20px rgba(0,100,66,.5)}
+.dms-sectors .dms-scard:not(:first-child){visibility:hidden}
+.dms-sectors .is-ready .dms-scard{visibility:visible}
+.dms-sectors .dms-scard>img{width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;object-fit:cover;display:block;pointer-events:none}
+.dms-sectors .dms-cap{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:linear-gradient(110deg,#fff,#e6f5eb)}
+.dms-sectors .dms-txt{flex:1}
+.dms-sectors .dms-txt h3{margin:0 0 2px;padding:0;color:var(--deep);font:500 clamp(16px,1.5cqw,18px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.015em}
+.dms-sectors .dms-txt p{margin:0;padding:0;color:#3f574b;font-size:clamp(13px,1.1cqw,14px);line-height:1.4}
+.dms-sectors svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;display:block}
+.dms-sectors .dms-ico{flex:none;width:38px;height:38px;color:var(--g)}
+.dms-sectors a.dms-go{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;background:var(--g);text-decoration:none;transition:background .2s}
+.dms-sectors a.dms-go:hover{color:#fff;background:var(--deep)}
+.dms-sectors :focus-visible{outline:3px solid var(--g);outline-offset:3px}
+@container (max-width:700px){
+.dms-sectors .dms-stage{--w:80cqw;--ar:1}.dms-sectors .dms-scard{border-radius:22px}
+.dms-sectors .dms-cap{left:10px;right:10px;bottom:10px;padding:12px;gap:10px}.dms-sectors .dms-ico{display:none}
+}
+@media (prefers-reduced-motion:reduce){.dms-sectors *,.dms-sectors *::before{transition:none!important}}
+</style>
+<section class="dms-sectors" aria-label="Trusted by leading global partners">
+<h2 class="dms-title">Trusted by leading global partners</h2>
+<div class="dms-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Sectors we serve">
+<article class="dms-scard"><img src="assets/sectors/petroleum.webp" loading="lazy" decoding="async" alt="Green oil pumpjacks and storage tanks in the desert at sunset" width="1600" height="800" style="object-position:36% 50%" draggable="false"><div class="dms-cap"><svg class="dms-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 41h38M8 41V31h0M7 14l27-8v9M7 14c-3 3-2 8 1 10M8 24v5M16 41l4-21h5l4 21M18 31h9M17 36h11"/><circle cx="8" cy="30.500" r="1.600"/><rect x="33" y="24" width="11" height="17" rx="1.500"/><path d="M38.500 29c3 4 3 7 0 7s-3-3 0-7z"/></svg><div class="dms-txt"><h3>Petroleum Companies</h3><p>Workforce and government processes, carried for you</p></div><a class="dms-go" href="#contact" aria-label="More about Petroleum Companies" draggable="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+<article class="dms-scard"><img src="assets/sectors/corporate.webp" loading="lazy" decoding="async" alt="Glass office towers above a palm-lined plaza" width="1600" height="800" style="object-position:45% 50%" draggable="false"><div class="dms-cap"><svg class="dms-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42h40M15 42V9h18v33M7 42V20h8M33 20h8v22M20 5h9v4M20 15h2M26 15h2M20 21h2M26 21h2M10 26h1.500M10 32h1.500M36.500 26H38M36.500 32H38"/><path d="M19 42v-7a5 5 0 0 1 10 0v7"/><circle cx="24" cy="30" r="2.500"/></svg><div class="dms-txt"><h3>Corporate</h3><p>Compliance taken care of, so you can focus on growth</p></div><a class="dms-go" href="#contact" aria-label="More about Corporate" draggable="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+<article class="dms-scard"><img src="assets/sectors/schools.webp" loading="lazy" decoding="async" alt="Red-brick campus building with a clock, columns and a green flag" width="1600" height="800" style="object-position:44% 50%" draggable="false"><div class="dms-cap"><svg class="dms-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42h40M8 42V24M40 42V24M5 25l19-12 19 12M24 13V4h7l-2 2.500L31 9h-7M21 42v-8h6v8M12 29h5v4h-5zM31 29h5v4h-5zM12 36h5v3h-5zM31 36h5v3h-5z"/><circle cx="24" cy="24" r="4"/><path d="M24 22v2h1.500"/></svg><div class="dms-txt"><h3>Schools &amp; Universities</h3><p>Staff and family residency, handled from start to finish</p></div><a class="dms-go" href="#contact" aria-label="More about Schools &amp; Universities" draggable="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+<article class="dms-scard"><img src="assets/sectors/investment.webp" loading="lazy" decoding="async" alt="Rising stacks of gold coins in front of green glass bars" width="1600" height="800" style="object-position:40% 50%" draggable="false"><div class="dms-cap"><svg class="dms-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="25" cy="15" r="8"/><path d="M28 12c-1-1.500-6-1.500-6 1s6 1.500 6 4-5 2.500-6 1M25 9.500v11M25 1.500V4M18 3l1 2M32 3l-1 2M4 30h7v13H4zM11 32h6c4 0 5 3 8 3h4c3 0 3 4 0 4h-9M31 36l8-5c3-1.500 5 1.500 3 3.500L32 42H11"/></svg><div class="dms-txt"><h3>Investment Banks</h3><p>Licensing and annual filings, always in order</p></div><a class="dms-go" href="#contact" aria-label="More about Investment Banks" draggable="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+<article class="dms-scard"><img src="assets/sectors/commercial.webp" loading="lazy" decoding="async" alt="Classical bank building with lit columns at dusk" width="1600" height="800" style="object-position:50% 50%" draggable="false"><div class="dms-cap"><svg class="dms-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 43h40M7 38h34M6 19 24 7l18 12zM7 19v4h34v-4M11 23v15M17 23v15M24 23v15M31 23v15M37 23v15"/><circle cx="24" cy="14.500" r="2"/></svg><div class="dms-txt"><h3>Commercial Banks</h3><p>One partner for every ministry requirement</p></div><a class="dms-go" href="#contact" aria-label="More about Commercial Banks" draggable="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+</div>
+</section>
+<script id="dms-sectors-js">/* DMS Sectors Carousel */
+(function(){
+const HOLD=2600, MOVE=720; /* time on each card, time to change (ms) */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* position and size by distance from the centre */
+const KEYS=[[0,0,1],[1,.334,.8],[2,.58,.65],[2.5,.4,.6]];
+const geo=a=>{for(let i=1;i<KEYS.length;i++){const[p,x,s]=KEYS[i-1],[q,y,t]=KEYS[i];if(a<=q){const k=(a-p)/(q-p);return[x+(y-x)*k,s+(t-s)*k]}}return[.4,.6]};
+function init(sec){
+  if(sec.dataset.on)return;sec.dataset.on='1';
+  const stage=sec.querySelector('.dms-stage'),cards=[...stage.children],N=cards.length;
+  const mod=n=>((Math.round(n)%N)+N)%N, wrap=d=>{d=((d%N)+N)%N;return d>N/2?d-N:d};
+  let pos=0,cur=0,from=0,to=0,t0=0,moving=false,held=0,last=0,playing=!calm,hover=false,seen=false,drag=null,raf=0;
+  const draw=()=>{const W=cards[0].offsetWidth;cards.forEach((c,i)=>{const d=wrap(i-pos),a=Math.abs(d),[x,s]=geo(a);
+    c.style.transform=`translate3d(${(Math.sign(d)*x*W).toFixed(2)}px,0,0) scale(${s.toFixed(4)})`;
+    c.style.zIndex=i===cur?100:Math.round(60-a*20);
+    const cap=c.lastElementChild;cap.style.opacity=Math.max(0,1-a*1.7).toFixed(3);cap.style.visibility=a>.6?'hidden':'visible'})};
+  const mark=()=>{cards.forEach((c,i)=>c.setAttribute('aria-hidden',i!==cur))};
+  const wake=()=>{if(!raf){if(performance.now()-last>200)last=performance.now();raf=requestAnimationFrame(tick)}};
+  const go=n=>{from=pos;to=n;cur=mod(n);held=0;mark();if(calm){pos=to;moving=false;draw()}else{moving=true;t0=performance.now();wake()}};
+  const step=s=>go(Math.round(moving?to:pos)+s);
+  function tick(now){raf=0;const dt=Math.min(60,now-last);last=now;
+    if(moving){const k=Math.min(1,Math.max(0,(now-t0)/MOVE));pos=from+(to-from)*(1-Math.pow(1-k,3.2));if(k===1){moving=false;pos=mod(to)}draw()}
+    else if(playing&&!hover&&!drag){held+=dt;if(held>=HOLD)step(1)}
+    if(seen||moving)wake()}
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+  stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+  stage.addEventListener('pointerleave',()=>hover=false);
+  stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.dms-go'))return;moving=false;drag={x:e.clientX,p:pos,m:0}});
+  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(dx));if(drag.m<5)return;stage.classList.add('is-drag');pos=drag.p-Math.max(-1,Math.min(1,dx/(cards[0].offsetWidth*.6)));cur=mod(pos);draw()});
+  const end=e=>{if(!drag)return;const g=drag;drag=null;stage.classList.remove('is-drag');
+    if(g.m<5&&e.type==='pointerup'){const r=stage.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,w=cards[0].offsetWidth/2;go(Math.round(g.p)+(Math.abs(dx)>w?Math.sign(dx)*(Math.abs(dx)>w*1.47?2:1):0));return}
+    const mv=pos-g.p;go(Math.round(g.p)+(Math.abs(mv)>.14?Math.sign(mv):0))};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  const io=new IntersectionObserver(([x])=>{seen=x.isIntersecting;if(seen)wake()},{threshold:.35});io.observe(stage);
+  const ro=new ResizeObserver(draw);ro.observe(stage);
+  mark();draw();stage.classList.add('is-ready');
+}
+const all=()=>document.querySelectorAll('.dms-sectors').forEach(init);
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',all):all();
+/* Elementor editor preview */
+addEventListener('elementor/frontend/init',()=>window.elementorFrontend?.hooks?.addAction('frontend/element_ready/shortcode.default',all));
+})();
+</script>
   <style>
     .tp-v2 { width:min(1400px, calc(100% - 64px)); margin:clamp(32px,4vw,56px) auto clamp(48px,6vw,88px); padding:0 0 0 3%; font-family:Inter, "Helvetica Neue", Arial, sans-serif; color:#111; }
     .tp-v2 *, .tp-v2 *::before, .tp-v2 *::after { box-sizing:border-box; }
