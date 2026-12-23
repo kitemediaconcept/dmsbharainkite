@@ -7435,6 +7435,7 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
 <!--/seo-meta-->
 <style id="df-social-css">.df-social{display:flex;gap:10px;margin-top:16px}.df-social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(34,197,94,.12);color:#16a34a;transition:background .25s,color .25s,transform .25s}.df-social a:hover{background:#16a34a;color:#fff;transform:translateY(-2px)}.df-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.df-social a:nth-child(2) svg,.df-social a:nth-child(3) svg{fill:currentColor;stroke:none}</style>
 <style id="ar-font-madani">@font-face{font-family:"Madani Arabic";src:url("assets/fonts/madani-arabic-light.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+060C,U+061B,U+061F}html.translated-rtl body,html.translated-rtl body *:not(i):not(svg):not(svg *):not([class*="icon"]):not([class*="material"]),html[lang="ar"] body,html[lang="ar"] body *:not(i):not(svg):not(svg *):not([class*="icon"]):not([class*="material"]){font-family:"Madani Arabic","Inter",system-ui,sans-serif!important}.lng button[data-l="ar"]{font-family:"Madani Arabic","Noto Kufi Arabic",sans-serif!important}</style>
+<style id="gs-service">.gs-form select{width:100%;box-sizing:border-box;padding:10px 36px 10px 12px;border:1px solid #e3e8e5;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27 viewBox=%270 0 12 8%27%3E%3Cpath d=%27M1 1.5l5 5 5-5%27 fill=%27none%27 stroke=%27%236b7470%27 stroke-width=%271.6%27/%3E%3C/svg%3E") no-repeat right 12px center;font:inherit;font-size:14px;color:#1d2124;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}.gs-form select:invalid{color:#b0b5b8}.gs-form select option,.gs-form select optgroup{color:#1d2124}.gs-form select:focus{border-color:#0d9b49;box-shadow:0 0 0 3px rgba(13,155,73,.12)}.gs-form select.cu-bad,.gs-form input.cu-bad,.gs-form textarea.cu-bad{border-color:#d14b3d}.gs-form .gs-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}.gs-form button[disabled]{opacity:.7;cursor:wait}</style>
 </head>
 
 <body>
@@ -8215,10 +8216,12 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
           <label><span>First name</span><input name="first" type="text" placeholder="Ahmed" autocomplete="given-name" required></label>
           <label><span>Last name</span><input name="last" type="text" placeholder="Ali" autocomplete="family-name" required></label>
         </div>
+        <label><span>Service</span><select name="service" required><option value="" disabled selected>Select a service</option><optgroup label="Visa services"><option>Bahrain LMRA Visa</option><option>Family Joining Visa</option><option>Golden Visa</option><option>Self-Sponsorship Visa</option><option>Bahrain Business Visa</option><option>Bahrain Visit Visa</option><option>Saudi Visa</option><option>Global Visa</option><option>Immigration Services</option></optgroup><optgroup label="LMRA"><option>LMRA Services</option><option>LMRA Registration Centre</option></optgroup><optgroup label="Ministry services"><option>Company Registration</option><option>MOIC Services</option><option>Bahrain Chamber Services</option><option>Annual Compliance</option><option>CIO Services</option><option>GOSI Services</option><option>WPS Services</option><option>Utility Services</option><option>Document Attestation</option><option>Bahrain Ministry Services</option></optgroup><optgroup label="Business support"><option>Management Consultancy</option></optgroup><optgroup label="Other"><option>Other / General enquiry</option></optgroup></select></label>
         <label><span>Email</span><input name="email" type="email" placeholder="you@company.com" autocomplete="email" required></label>
         <label><span>Company name <i>(optional)</i></span><input name="company" type="text" placeholder="Your company" autocomplete="organization"></label>
         <label><span>Phone number</span><input name="phone" type="tel" placeholder="+973" autocomplete="tel"></label>
         <label><span>How can we help?</span><textarea name="message" rows="3" placeholder="Tell us briefly what you need" required></textarea></label>
+        <label class="gs-hp" aria-hidden="true"><span>Website</span><input name="website" type="text" tabindex="-1" autocomplete="off"></label>
         <button type="submit">Continue</button>
         <p class="cu-note" id="cu-note" role="status" aria-live="polite"></p>
       </form>
@@ -9281,13 +9284,18 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
   const f = document.getElementById("cu-form"), note = document.getElementById("cu-note");
   if (f) f.addEventListener("submit", (e) => {
     e.preventDefault(); let ok = true;
-    [f.first, f.last, f.email, f.message].forEach(el => { const bad = !el.value.trim() || (el.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim())); el.classList.toggle("cu-bad", bad); if (bad) ok = false; });
-    if (!ok) { note.textContent = "Please fill in your name, a valid email and a short message."; note.className = "cu-note err"; return; }
-    const nm = f.first.value.trim() + " " + f.last.value.trim();
-    const body = f.message.value.trim() + "\n\nName: " + nm + "\nEmail: " + f.email.value.trim() + (f.company.value.trim() ? "\nCompany: " + f.company.value.trim() : "") + (f.phone.value.trim() ? "\nPhone: " + f.phone.value.trim() : "");
-    location.href = "mailto:info@dmsbahrain.com?subject=" + encodeURIComponent("Website enquiry from " + nm) + "&body=" + encodeURIComponent(body);
-    note.textContent = "Your email app should open with your message ready to send."; note.className = "cu-note";
+    [f.service, f.first, f.last, f.email, f.message].forEach(el => { const bad = !el.value.trim() || (el.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim())); el.classList.toggle("cu-bad", bad); if (bad) ok = false; });
+    if (!ok) { note.textContent = "Please choose a service and fill in your name, a valid email and a short message."; note.className = "cu-note err"; return; }
+    const btn = f.querySelector('button[type="submit"]'), opt = f.service.selectedOptions[0];
+    const data = { service: f.service.value, group: opt && opt.parentElement.label || "", first: f.first.value, last: f.last.value, email: f.email.value, company: f.company.value, phone: f.phone.value, message: f.message.value, website: f.website.value, page: location.pathname };
+    btn.disabled = true; btn.textContent = "Sending…"; note.textContent = ""; note.className = "cu-note";
+    fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || !j.ok) throw 0; }))
+      .then(() => { f.reset(); note.textContent = "Thank you. Your enquiry has been sent and our team will contact you shortly."; note.className = "cu-note"; })
+      .catch(() => { note.textContent = "Sorry, we couldn't send your message right now. Please call or WhatsApp +973 17290001."; note.className = "cu-note err"; })
+      .finally(() => { btn.disabled = false; btn.textContent = "Continue"; });
   });
+  if (f) { const q = new URLSearchParams(location.search).get("service"); if (q) [...f.service.options].forEach(o => { if (o.text.toLowerCase() === q.toLowerCase()) o.selected = true; }); }
   const els = document.querySelectorAll("[data-cu]");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   els.forEach(el => el.textContent = "0");
