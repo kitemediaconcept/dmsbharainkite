@@ -3,3 +3,18 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 RedirectMatch 404 /\.git
+
+# Old WordPress addresses -> new pages (keeps Google links working)
+RewriteEngine On
+RewriteRule ^contact-us/?$ /contact.html [R=301,L,NC]
+RewriteRule ^contact/?$ /contact.html [R=301,L,NC]
+RewriteRule ^about-us/?$ /about.html [R=301,L,NC]
+RewriteRule ^about/?$ /about.html [R=301,L,NC]
+RewriteRule ^services/?$ /services.html [R=301,L,NC]
+RewriteRule ^our-services/?$ /services.html [R=301,L,NC]
+RewriteRule ^golden-visa/?$ /golden-visa.html [R=301,L,NC]
+RewriteRule ^saudi-visa/?$ /saudi-visa.html [R=301,L,NC]
+RewriteRule ^lmra/?$ /lmra-services.html [R=301,L,NC]
+RewriteRule ^company-registration/?$ /company-registration.html [R=301,L,NC]
+RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes)(/.*)?$ / [R=301,L,NC]
+ErrorDocument 404 /index.html
