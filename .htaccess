@@ -1,0 +1,5 @@
+Options -Indexes
+<FilesMatch "^(package\.json|package-lock\.json|server\.js|vercel\.json|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git

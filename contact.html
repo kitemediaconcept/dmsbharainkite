@@ -9290,7 +9290,7 @@ main:not(#_) .mlx-card, main:not(#_) .lmx-g, main:not(#_) .bcx-card { overflow:h
     const btn = f.querySelector('button[type="submit"]'), opt = f.service.selectedOptions[0];
     const data = { service: f.service.value, group: opt && opt.parentElement.label || "", first: f.first.value, last: f.last.value, email: f.email.value, company: f.company.value, phone: f.phone.value, message: f.message.value, website: f.website.value, page: location.pathname };
     btn.disabled = true; btn.textContent = "Sending…"; note.textContent = ""; note.className = "cu-note";
-    fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+    fetch(/vercel\.app$/.test(location.hostname) ? "/api/contact" : "/api/contact.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || !j.ok) throw 0; }))
       .then(() => { f.reset(); note.textContent = "Thank you. Your enquiry has been sent and our team will contact you shortly."; note.className = "cu-note"; })
       .catch(() => { note.textContent = "Sorry, we couldn't send your message right now. Please call or WhatsApp +973 17290001."; note.className = "cu-note err"; })
